@@ -54,6 +54,7 @@
               v-else-if="invoice.preview_url && isImage(invoice)"
               :src="invoice.preview_url"
               :alt="invoice.file_name"
+              style="aspect-ratio: 4 / 3"
             />
             <iframe
               v-else-if="invoice.preview_html"

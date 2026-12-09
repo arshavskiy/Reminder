@@ -2,7 +2,7 @@
   <div class="contract-draft">
     <PageHeader :title="draftTitle">
       <template #breadcrumb>
-        <router-link to="/contracts">{{ l.contractDraftPage.inspections }}</router-link>
+        <a href="https://app.remindocr.com/contracts">{{ l.contractDraftPage.inspections }}</a>
         <span class="sep">/</span>
         <span>{{ template?.name ?? l.contractDraftPage.draft }}</span>
       </template>
@@ -121,12 +121,13 @@
             :class="{ 'compose-field-row--filled': f.value && !f.error, 'compose-field-row--invalid': f.error }"
             class="compose-field-row"
           >
-            <label class="compose-field-label">
+            <label :for="`compose-field-${f.bind}`" class="compose-field-label">
               <span>{{ f.label }}<b v-if="f.required" class="compose-required">*</b></span>
               <span v-if="f.value" class="compose-field-current">{{ composeDisplayValue(f.bind) }}</span>
             </label>
             <textarea
               v-if="f.multiline"
+              :id="`compose-field-${f.bind}`"
               :value="composeData[f.bind] ?? ''"
               :placeholder="f.bind"
               :class="{ 'compose-field-input--invalid': f.error }"
@@ -138,6 +139,7 @@
             />
             <input
               v-else
+              :id="`compose-field-${f.bind}`"
               :value="composeData[f.bind] ?? ''"
               :placeholder="f.bind"
               :type="f.inputType"

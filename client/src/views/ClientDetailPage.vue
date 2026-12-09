@@ -9,10 +9,10 @@
             <span>{{ store.active.display_name }}</span>
           </template>
           <template #actions>
-            <button class="btn btn--ghost" type="button" @click="router.push('/clients')">
+            <a class="btn btn--ghost" href="https://app.remindocr.com/clients">
               <n-icon :component="ArrowForwardOutline" class="btn-icon" />
               {{ l.clientDetail.back }}
-            </button>
+            </a>
             <n-tooltip v-if="canCreateInspection" :disabled="writesAllowed">
               <template #trigger>
                 <span class="locked-action" @click="!writesAllowed && goToSubscription()">

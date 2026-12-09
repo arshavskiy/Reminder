@@ -4,7 +4,7 @@
       <section class="review-preview">
         <n-spin v-if="previewLoading" />
         <iframe v-else-if="previewUrl && isPdf" :src="previewUrl" :title="item?.file_name" />
-        <img v-else-if="previewUrl && isImage" :src="previewUrl" :alt="item?.file_name" />
+        <img v-else-if="previewUrl && isImage" :src="previewUrl" :alt="item?.file_name" style="aspect-ratio: 4 / 3" />
         <p v-else>{{ l.review.previewUnavailable }}</p>
         <a v-if="previewUrl" :href="previewUrl" target="_blank" rel="noopener">{{ l.review.open }}</a>
       </section>

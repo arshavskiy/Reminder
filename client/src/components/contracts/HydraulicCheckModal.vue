@@ -253,9 +253,11 @@
                         v-if="equipmentRows.length > 1"
                         class="btn btn--xs btn--danger"
                         type="button"
+                        :aria-label="l.common.delete"
                         @click="removeEquipment(index)"
                     >
-                      <n-icon :component="TrashOutline" :size="14"/>
+                      <n-icon :component="TrashOutline" :size="14" aria-hidden="true"/>
+                      <span class="sr-only">{{ l.common.delete }}</span>
                     </button>
                   </div>
                   <div class="hm-section__grid hm-section__grid--4">

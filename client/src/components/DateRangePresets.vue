@@ -113,7 +113,8 @@ function selectById(id: DateRangePresetId | null) {
 .date-presets__item:hover,
 .date-presets__item:focus-visible {
   color: var(--brand-color);
-  outline: none;
+  outline: 2px solid var(--brand-color);
+  outline-offset: 2px;
 }
 
 .date-presets__item--active {

@@ -74,7 +74,8 @@ function isActive(path: string): boolean {
 .invoice-section-nav__item:hover,
 .invoice-section-nav__item:focus-visible {
   color: var(--brand-color);
-  outline: none;
+  outline: 2px solid var(--brand-color);
+  outline-offset: 2px;
 }
 
 .invoice-section-nav__item--active {

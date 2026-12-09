@@ -118,7 +118,7 @@
               class="preview-frame"
               type="application/pdf"
             />
-            <img v-else-if="previewUrl && isImage" :src="previewUrl" class="preview-img" />
+            <img v-else-if="previewUrl && isImage" :src="previewUrl" :alt="doc.file_name" class="preview-img" />
             <div v-else-if="isSpreadsheet && xlsxPreviewSheets.length" class="xlsx-preview">
               <section v-for="sheet in xlsxPreviewSheets" :key="sheet.name" class="xlsx-sheet">
                 <div class="xlsx-sheet__name">{{ sheet.name }}</div>
@@ -331,6 +331,7 @@
                   <template v-if="editingFields && !Array.isArray(f.value) && (f.value === null || typeof f.value !== 'object')">
                     <input
                       v-model="fieldEdits[f.key]"
+                      :aria-label="f.label"
                       :dir="isEmailField(f.key) ? 'ltr' : undefined"
                       :placeholder="f.label"
                       :class="['fields-input', isEmailField(f.key) ? 'email-ltr' : '']"

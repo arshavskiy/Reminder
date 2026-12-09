@@ -566,12 +566,14 @@
               v-if="importedDocThumbnailSrc(doc)"
               :src="importedDocThumbnailSrc(doc) || ''"
               :alt="doc.file_name"
+              style="aspect-ratio: 4 / 3"
               loading="lazy"
             />
             <img
               v-else-if="isImageDoc(doc)"
               :src="importedDocPreviewSrc(doc)"
               :alt="doc.file_name"
+              style="aspect-ratio: 4 / 3"
               loading="lazy"
             />
             <iframe

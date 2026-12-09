@@ -138,6 +138,10 @@
           }"
           class="rcal__cell"
           @click="onCellTap(cell)"
+          @keydown.enter.prevent="onCellTap(cell)"
+          @keydown.space.prevent="onCellTap(cell)"
+          role="button"
+          tabindex="0"
         >
           <div class="rcal__cell-num">{{ cell.day }}</div>
           <!-- Phones: the pills do not fit seven to a row, so a cell shows coloured dots and opens the day on tap. -->

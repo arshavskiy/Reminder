@@ -39,8 +39,8 @@
                 <n-icon :component="BrushOutline"/>
                 ערוך
               </button>
-              <button v-if="canDeleteTemplate(t)" class="btn btn--xs btn--danger" @click="deleteTemplate(t._id)">
-                <n-icon :component="TrashOutline"/>
+              <button v-if="canDeleteTemplate(t)" class="btn btn--xs btn--danger" :aria-label="l.common.delete" @click="deleteTemplate(t._id)">
+                <n-icon :component="TrashOutline" aria-hidden="true"/>
               </button>
             </div>
           </article>

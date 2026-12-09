@@ -4,6 +4,7 @@
     <div class="field__search-wrap">
       <input
         v-model="query"
+        :aria-label="l.field.searchPlaceholder"
         autofocus
         class="field__search"
         :placeholder="l.field.searchPlaceholder"
@@ -78,6 +79,7 @@
           <span>{{ item.label }}</span>
           <input
               v-model="item.note"
+              :aria-label="item.label"
               class="field__check-note"
               :placeholder="l.fieldPage.note"
               type="text"
@@ -131,14 +133,31 @@
       <!-- Saved photos gallery -->
       <div v-if="savedPhotos.length" class="field__gallery">
         <div v-for="(photo, i) in savedPhotos" :key="photo.key" class="field__gallery-item">
-          <img :src="photo.url" :alt="l.fieldPage.equipmentPhoto" class="field__photo" @click="lightboxUrl = photo.url" />
-          <button class="field__photo-del" :title="l.field.deletePhoto" @click="deletePhoto(i)">✕</button>
+          <img
+            :src="photo.url"
+            :alt="l.fieldPage.equipmentPhoto"
+            class="field__photo"
+            role="button"
+            tabindex="0"
+            @click="lightboxUrl = photo.url"
+            @keydown.enter.prevent="lightboxUrl = photo.url"
+            @keydown.space.prevent="lightboxUrl = photo.url"
+          />
+          <button class="field__photo-del" :aria-label="l.field.deletePhoto" :title="l.field.deletePhoto" type="button" @click="deletePhoto(i)">✕</button>
         </div>
       </div>
 
       <!-- Lightbox -->
       <div v-if="lightboxUrl" class="field__lightbox" @click="lightboxUrl = null">
-        <img :src="lightboxUrl" class="field__lightbox-img" />
+        <img
+          :src="lightboxUrl"
+          alt=""
+          class="field__lightbox-img"
+          role="button"
+          tabindex="0"
+          @keydown.enter.prevent="lightboxUrl = null"
+          @keydown.space.prevent="lightboxUrl = null"
+        />
       </div>
     </div>
 

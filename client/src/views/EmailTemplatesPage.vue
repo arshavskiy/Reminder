@@ -130,6 +130,7 @@
                   <img
                     v-if="editing.logo_path"
                     :src="api.assets.url(editing.logo_path)"
+                    alt="לוגו התבנית"
                     style="max-height:48px; border-radius:4px"
                   />
                   <n-upload
@@ -148,6 +149,7 @@
                   <img
                     v-if="editing.poster_url"
                     :src="editing.poster_url"
+                    alt="פוסטר התבנית"
                     style="max-height:80px; border-radius:6px"
                   />
                   <n-upload
@@ -214,6 +216,7 @@
                     />
                     <textarea
                       ref="htmlTextareaRef"
+                      aria-label="גוף ה-HTML"
                       class="html-editor__input"
                       :value="editing.html"
                       placeholder="<div>תזכורת: {{title}}</div>"

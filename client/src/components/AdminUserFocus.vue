@@ -13,8 +13,8 @@
         </n-input>
         <div class="uf-list__stats">
           <span>{{ filteredUsers.length }} users</span>
-          <button class="btn btn--ghost btn--xs" type="button" :disabled="loading" @click="$emit('refresh')">
-            <n-icon :component="RefreshOutline" :size="14" :class="{ 'uf-spin': loading }" class="btn-icon" />
+          <button class="btn btn--ghost btn--xs" type="button" :aria-label="'Refresh users'" :disabled="loading" @click="$emit('refresh')">
+            <n-icon :component="RefreshOutline" :size="14" :class="{ 'uf-spin': loading }" class="btn-icon" aria-hidden="true" />
           </button>
         </div>
       </div>

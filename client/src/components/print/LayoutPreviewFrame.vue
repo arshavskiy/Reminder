@@ -142,7 +142,7 @@
           <div class="sig-label">{{ dir === "ltr" ? "Inspector signature:" : "חתימת הבודק:" }}</div>
           <div class="sig-content">
             <div v-if="section.imageSrc || userSignatureUrl" class="sig-image">
-              <img :src="section.imageSrc || userSignatureUrl" :alt="dir === 'ltr' ? 'Signature' : 'חתימה'">
+              <img :src="section.imageSrc || userSignatureUrl" :alt="dir === 'ltr' ? 'Signature' : 'חתימה'" width="240" height="80">
             </div>
           </div>
         </div>
