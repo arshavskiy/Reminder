@@ -36,7 +36,8 @@
     "url": "https://github.com/arshavskiy/Reminder.git"
   },
   "private": true,
+  "license": "UNLICENSED",
   "dependencies": {
-    "vite": "^8.0.14"
+    "vite": "^8.1.6"
   }
 }

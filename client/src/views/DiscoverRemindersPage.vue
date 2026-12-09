@@ -84,8 +84,8 @@
       <n-alert type="info">{{ c.reviewHint }}</n-alert>
       <n-form class="review-form" @submit.prevent="save">
         <n-form-item :label="c.name"><n-input v-model:value="draftTitle" :disabled="saving" /></n-form-item>
-        <n-form-item :label="c.date"><input v-model="draftDate" type="date" required :disabled="saving" class="date-input" /></n-form-item>
-        <n-form-item v-if="selected?.kind === 'warranty'" :label="c.returnDeadline"><input v-model="draftReturnDeadline" type="date" :disabled="saving" class="date-input" /></n-form-item>
+        <n-form-item :label="c.date"><input v-model="draftDate" type="date" required :disabled="saving" class="date-input" :aria-label="c.date" /></n-form-item>
+        <n-form-item v-if="selected?.kind === 'warranty'" :label="c.returnDeadline"><input v-model="draftReturnDeadline" type="date" :disabled="saving" class="date-input" :aria-label="c.returnDeadline" /></n-form-item>
         <n-checkbox v-model:checked="draftEmail" :disabled="saving">{{ c.emailMe }}</n-checkbox>
         <n-checkbox v-model:checked="draftCalendar" :disabled="saving">{{ c.addToCalendar }}</n-checkbox>
         <p class="review-note">{{ c.warnAhead }}</p>

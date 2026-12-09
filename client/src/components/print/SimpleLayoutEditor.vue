@@ -367,6 +367,7 @@
       </aside>
     </div>
     <input
+        aria-label="העלאת חתימה"
         ref="signatureFileInput"
         accept="image/*"
         class="sig-upload__input"

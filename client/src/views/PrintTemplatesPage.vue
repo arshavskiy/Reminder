@@ -83,7 +83,7 @@
             <span>{{ composing.name }}</span>
           </template>
           <template v-else>
-            <router-link to="/print-templates">תבניות הדפסה</router-link>
+            <a href="https://app.remindocr.com/print-templates">תבניות הדפסה</a>
             <span class="sep">/</span>
             <a href="#" @click.prevent="goList">עורך Excel</a>
             <span class="sep">/</span>
@@ -183,12 +183,13 @@
               :class="{ 'compose-field-row--filled': f.value && !f.error, 'compose-field-row--invalid': f.error }"
               class="compose-field-row"
             >
-              <label class="compose-field-label">
+              <label :for="`compose-field-${f.bind}`" class="compose-field-label">
                 <span>{{ f.label }}<b v-if="f.required" class="compose-required">*</b></span>
                 <span v-if="f.value" class="compose-field-current">{{ composeDisplayValue(f.bind) }}</span>
               </label>
               <textarea
                 v-if="f.multiline"
+                :id="`compose-field-${f.bind}`"
                 :value="composeData[f.bind] ?? ''"
                 :placeholder="f.bind"
                 :class="{ 'compose-field-input--invalid': f.error }"
@@ -200,6 +201,7 @@
               />
               <input
                 v-else
+                :id="`compose-field-${f.bind}`"
                 :value="composeData[f.bind] ?? ''"
                 :placeholder="f.bind"
                 :type="f.inputType"
@@ -233,7 +235,7 @@
         <!-- Excel green title bar -->
         <div class="xl-titlebar">
           <span class="xl-titlebar-logo">M.A.D</span>
-          <input v-model="editing.name" class="xl-titlebar-name" />
+          <input v-model="editing.name" aria-label="שם התבנית" class="xl-titlebar-name" />
           <div style="flex:1"/>
           <button :class="{ 'xl-tbtn--loading': saving }" :disabled="saving || !canMutateEditing"
                   class="xl-tbtn xl-tbtn--save" @click="saveTemplate">
@@ -344,7 +346,7 @@
             <button class="xl-rbtn xl-rbtn--field" @click="toggleType">תווית ⇄ שדה</button>
             <button class="xl-rbtn" @click="triggerImageUpload">תמונה</button>
             <button class="xl-rbtn" @click="setImageFromUrl">URL תמונה</button>
-            <input ref="imageInputEl" accept="image/*" class="xl-hidden-input" type="file" @change="onImageFileChange" />
+            <input ref="imageInputEl" accept="image/*" aria-label="העלאת תמונה" class="xl-hidden-input" type="file" @change="onImageFileChange" />
           </div>
           <div class="xl-ribbon-sep"/>
           <!-- Page -->
@@ -360,6 +362,7 @@
           <div class="xl-namebar-sep"/>
           <input
             :value="activeCellFormula"
+            aria-label="נוסחת התא"
             class="xl-formula-input"
             :placeholder="activeFormulaPlaceholder"
             @change="commitFormulaEdit(($event.target as HTMLInputElement).value)"
@@ -461,16 +464,16 @@
 
               <template v-if="activeCellData.type==='label'">
                 <div class="xl-inspector-section">טקסט</div>
-                <input v-model="activeCellData.text" class="xl-inspector-input" placeholder="טקסט קבוע" />
+                <input v-model="activeCellData.text" aria-label="טקסט קבוע" class="xl-inspector-input" placeholder="טקסט קבוע" />
               </template>
               <template v-else-if="activeCellData.type==='field'">
                 <div class="xl-inspector-section">שם שדה (bind)</div>
-                <input v-model="activeCellData.bind" class="xl-inspector-input" placeholder="serial, swl …" style="font-family:monospace" />
+                <input v-model="activeCellData.bind" aria-label="שם שדה" class="xl-inspector-input" placeholder="serial, swl …" style="font-family:monospace" />
                 <div class="xl-inspector-hint">נשמר ב-Mongo — לא צריך OCR</div>
               </template>
               <template v-else>
                 <div class="xl-inspector-section">תמונה</div>
-                <input v-model="activeCellData.src" class="xl-inspector-input" placeholder="https://... או data:image/..." style="direction:ltr;text-align:left" />
+                <input v-model="activeCellData.src" aria-label="כתובת תמונה" class="xl-inspector-input" placeholder="https://... או data:image/..." style="direction:ltr;text-align:left" />
                 <button class="xl-type-btn" style="margin-top:6px" @click="triggerImageUpload">בחר קובץ</button>
               </template>
 
@@ -500,6 +503,7 @@
               <div class="xl-fontsize-row">
                 <button class="xl-type-btn" title="הקטן" @click="nudgeCellFontSize(-1)">−</button>
                 <input
+                  aria-label="גודל גופן (px)"
                   :value="activeCellData.fontSize ?? DEFAULT_CELL_FONT_SIZE"
                   class="xl-inspector-input xl-fontsize-input"
                   type="number"
@@ -520,6 +524,7 @@
               <div class="xl-inspector-section" style="margin-top:8px">רוחב תא</div>
               <div class="xl-fontsize-row">
                 <input
+                    aria-label="רוחב תא (px)"
                     :value="activeCellData.cellWidth ?? ''"
                     class="xl-inspector-input xl-fontsize-input"
                     min="40"
@@ -2545,7 +2550,7 @@ function stopCellResize() {
   user-select: none; padding: 2px 4px;
   position: relative;
 }
-.xl-ch--hot { background: #d3e3d3 !important; color: #217346; }
+.xl-ch--hot { background: #d3e3d3 !important; color: #206f44; }
 
 .xl-col-resize {
   position: absolute;
@@ -2565,7 +2570,7 @@ function stopCellResize() {
   user-select: none; padding: 2px 0;
   position: relative;
 }
-.xl-rh--hot { background: #d3e3d3 !important; color: #217346; }
+.xl-rh--hot { background: #d3e3d3 !important; color: #206f44; }
 
 .xl-row-resize {
   position: absolute; bottom: 0; left: 0; right: 0;

@@ -26,11 +26,16 @@
         :class="{ 'drop-zone--over': dragOver, 'drop-zone--has-files': files.length > 0 }"
         class="drop-zone"
         @click="fileInput?.click()"
+        @keydown.enter.prevent="fileInput?.click()"
+        @keydown.space.prevent="fileInput?.click()"
         @dragover.prevent="dragOver = true"
         @dragleave.prevent="dragOver = false"
         @drop.prevent="onDrop"
+        role="button"
+        tabindex="0"
       >
         <input
+          aria-label="בחירת קבצים לחילוץ תזכורות"
           ref="fileInput"
           accept=".pdf,.docx,.xlsx,.txt,.png,.jpg,.jpeg,.tif,.tiff"
           class="hidden"
@@ -45,7 +50,15 @@
           <n-button ghost size="small" type="primary" @click.stop="fileInput?.click()">{{ l.uploadModal.chooseFiles }}</n-button>
           <div class="drop-zone__hint">{{ l.uploadModal.dropExtractHint }}</div>
         </div>
-        <div v-else class="drop-zone__add-more" @click.stop="fileInput?.click()">
+        <div
+          v-else
+          class="drop-zone__add-more"
+          role="button"
+          tabindex="0"
+          @click.stop="fileInput?.click()"
+          @keydown.enter.prevent.stop="fileInput?.click()"
+          @keydown.space.prevent.stop="fileInput?.click()"
+        >
           <span>{{ l.uploadModal.addMoreFiles }}</span>
         </div>
       </div>

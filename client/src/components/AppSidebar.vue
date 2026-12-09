@@ -8,12 +8,12 @@
     }"
     :aria-label="l.chrome.navTitle"
   >
-    <div class="app-nav__brand" @click="goHome">
+    <button class="app-nav__brand" type="button" @click="goHome">
       <div class="app-nav__logo">
         <img class="app-nav__logo-img" :src="logoSrc" alt="" />
       </div>
       <span v-show="showLabels" class="app-nav__brand-text">RemindOCR</span>
-    </div>
+    </button>
 
     <nav class="app-nav__list">
       <div v-for="item in visibleNav" :key="item.key" class="app-nav__group">
@@ -182,6 +182,7 @@
   <div
     v-if="isMobile && mobileOpen"
     class="app-nav__backdrop"
+    aria-hidden="true"
     @click="emit('update:mobileOpen', false)"
   />
 </template>

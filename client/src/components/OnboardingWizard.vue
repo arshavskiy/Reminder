@@ -126,13 +126,14 @@
                   @dragover.prevent
                   @drop.prevent="onLogoDrop"
                 >
-                  <img v-if="logoPreview" :src="logoPreview" class="logo-preview" :alt="pp.companyLogoAlt" />
+                  <img v-if="logoPreview" :src="logoPreview" class="logo-preview" :alt="pp.companyLogoAlt" style="aspect-ratio: 16 / 10" />
                   <span v-else class="logo-placeholder">
                     <n-icon :component="ImageOutline" :size="22" />
                     <span>{{ ob.uploadLogo }}</span>
                   </span>
                 </button>
                 <input
+                  aria-label="בחירת לוגו"
                   ref="logoInput"
                   type="file"
                   accept="image/*"
@@ -157,7 +158,7 @@
             @dragover.prevent
             @drop.prevent="onSignatureDrop"
           >
-            <img v-if="signaturePreview" :src="signaturePreview" class="signature-preview" :alt="pp.signatureAlt" />
+            <img v-if="signaturePreview" :src="signaturePreview" class="signature-preview" :alt="pp.signatureAlt" style="aspect-ratio: 3 / 1" />
             <div v-else class="signature-placeholder">
               <n-icon :component="CreateOutline" :size="28" />
               <span>{{ ob.signatureDrop }}</span>
@@ -168,6 +169,7 @@
             </n-button>
           </button>
           <input
+            aria-label="העלאת חתימה"
             ref="sigInput"
             type="file"
             accept="image/*"

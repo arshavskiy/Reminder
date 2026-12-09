@@ -137,7 +137,7 @@ export function registerWhatsAppRoutes(app: express.Application) {
     if (typeof req.body?.requestId !== "string" || !/^[a-f0-9-]{36}$/i.test(req.body.requestId)) throw new HTTPException(400, "A request UUID is required");
     const {campaigns, messages} = whatsappCollections();
     const requestHash = createHash("sha256").update(JSON.stringify({ids: req.body.leadIds, template: req.body.templateName, language: req.body.language, parameters: req.body.parameters})).digest("hex");
-    const existing = await campaigns.findOne({requestId: req.body.requestId});
+    const existing = await campaigns.findOne({requestId: String(req.body.requestId)});
     if (existing) {
       if (existing.requestHash !== requestHash) throw new HTTPException(409, "Request UUID already used for another campaign");
       res.json(existing); return;

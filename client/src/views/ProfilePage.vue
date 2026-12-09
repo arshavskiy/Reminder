@@ -51,6 +51,8 @@
                     v-if="user?.picture_url"
                     :src="user.picture_url"
                     alt=""
+                    width="64"
+                    height="64"
                     referrerpolicy="no-referrer"
                   />
                   <span v-else class="sidebar-avatar__initials">{{ initials }}</span>
@@ -60,6 +62,7 @@
                   <span class="settings-row__desc">{{ l.profileSettings.avatarFormat }}</span>
                 </div>
                 <input
+                  aria-label="העלאת תמונת פרופיל"
                   ref="avatarInput"
                   type="file"
                   accept="image/*"
@@ -285,8 +288,10 @@
                     :src="engineerProfile.company_logo_url"
                     class="logo-upload__preview"
                     :alt="l.profilePersonal.companyLogoAlt"
+                    style="aspect-ratio: 16 / 10"
                   />
                   <input
+                    aria-label="העלאת לוגו חברה"
                     ref="companyLogoInput"
                     type="file"
                     accept="image/*"
@@ -307,8 +312,10 @@
                     :src="signatureUrl"
                     class="logo-upload__preview logo-upload__preview--signature"
                     :alt="l.profilePersonal.signatureAlt"
+                    style="aspect-ratio: 3 / 1"
                   />
                   <input
+                    aria-label="העלאת חתימה"
                     ref="signatureInput"
                     type="file"
                     accept="image/*"
@@ -2782,11 +2789,20 @@ async function loadSubscription() {
 }
 
 // ── Export helpers ───────────────────────────────────────────────────────────
+function escapeProfileHtml(value: unknown): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function buildProfileHtml(): string {
   const ep = engineerProfile.value;
   const rows = (pairs: [string, string | null | undefined][]) =>
     pairs
-      .map(([k, v]) => `<tr><td class="lbl">${k}</td><td>${v || "—"}</td></tr>`)
+      .map(([k, v]) => `<tr><td class="lbl">${escapeProfileHtml(k)}</td><td>${escapeProfileHtml(v) || "—"}</td></tr>`)
       .join("");
 
   return `<!DOCTYPE html>
@@ -2803,8 +2819,8 @@ function buildProfileHtml(): string {
 </style>
 </head>
 <body>
-  <h1>${user.value?.name || user.value?.email || ""}</h1>
-  <span class="role">${roleTag.value.label}</span>
+  <h1>${escapeProfileHtml(user.value?.name || user.value?.email || "")}</h1>
+  <span class="role">${escapeProfileHtml(roleTag.value.label)}</span>
 
   <h2>פרטים אישיים</h2>
   <table>${rows([

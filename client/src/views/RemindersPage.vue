@@ -332,7 +332,7 @@
           <n-input v-model:value="attachReference" :placeholder="l.remindersMsg.referencePlaceholder" />
         </n-form-item>
         <n-form-item v-if="attachMode === 'upload'" :label="l.remindersMsg.chooseFile">
-          <input ref="attachFileInput" type="file" @change="onAttachFileChange" />
+          <input ref="attachFileInput" type="file" @change="onAttachFileChange" aria-label="צרף קובץ" />
         </n-form-item>
         <n-form-item :label="l.remindersMsg.body">
           <n-input v-model:value="newReminder.body" type="textarea" :rows="3" />

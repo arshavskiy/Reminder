@@ -10,12 +10,11 @@ The Inspector Leads admin page supports approved text-template campaigns, per-ph
 4. Set the environment variables below on the backend. Never put credentials in the Vue client.
 5. Configure the callback URL as `https://<server-host>/api/webhooks/whatsapp`, enter the verification token, and subscribe the app to the WABA's `messages` webhook field. The app secret verifies POST signatures against the raw body.
 6. Create an approved template in WhatsApp Manager. This version lists approved templates with a text BODY, optional FOOTER, and numbered positional variables. Headers, buttons and named variables are not yet supported.
-7. Record actual recipient opt-in with its evidence/source, preview a small test campaign, then set `WHATSAPP_ENABLED=true` to enable sends. An existing database record does not imply consent.
+7. Record actual recipient opt-in with its evidence/source, preview a small test campaign, then set the credentials below; sends are enabled automatically once all required `WHATSAPP_*` variables are set. An existing database record does not imply consent.
 
 ## Environment
 
 ```
-WHATSAPP_ENABLED=true
 WHATSAPP_ACCESS_TOKEN=<system-user-token>
 WHATSAPP_PHONE_NUMBER_ID=<Meta-phone-number-id>
 WHATSAPP_BUSINESS_ACCOUNT_ID=<WABA-id>

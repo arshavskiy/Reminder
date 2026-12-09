@@ -3,6 +3,7 @@ py_deps/
 data/
 .env*
 .env.production
+!.env.example
 *.db
 *.db-shm
 *.db-wal

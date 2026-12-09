@@ -1,6 +1,8 @@
 /**
  * One-off: remove equipment categories shorter than 2 characters.
  * Usage: npx tsx src/scripts/cleanupJunkCategories.ts [--dry-run]
+ * Requires CLEANUP_MONGODB_URI (target database) in the environment; it is script-only
+ * and intentionally not listed in .env.example.
  */
 import "./loadEnv";
 import { MongoClient } from "mongodb";

@@ -52,6 +52,7 @@
       <div class="equipment-filters">
         <input
           v-model="search"
+          :aria-label="l.equipment.searchPlaceholder"
           class="search"
           type="search"
           :placeholder="l.equipment.searchPlaceholder"
@@ -92,7 +93,7 @@
       <n-spin :show="loading">
         <div v-if="filteredRows.length" class="rows">
           <article v-for="r in filteredRows" :key="r.id" class="row">
-            <button class="row__icon" :class="`row__icon--${r.category}`" @click="openEdit(r)">
+            <button class="row__icon" :class="`row__icon--${r.category}`" :aria-label="l.common.edit" type="button" @click="openEdit(r)">
               <n-icon :component="categoryIcon(r.category)" :size="18" />
             </button>
             <div class="row__body">
@@ -148,8 +149,12 @@
             class="row"
             style="cursor:pointer"
             @click="openEquipmentForManufacturer(m.name)"
+            @keydown.enter.prevent="openEquipmentForManufacturer(m.name)"
+            @keydown.space.prevent="openEquipmentForManufacturer(m.name)"
+            role="button"
+            tabindex="0"
           >
-            <button class="row__icon row__icon--lift" style="pointer-events:none">
+            <button class="row__icon row__icon--lift" style="pointer-events:none" aria-hidden="true" tabindex="-1">
               <n-icon :component="BusinessOutline" :size="18" />
             </button>
             <div class="row__body">
@@ -217,8 +222,13 @@
                       <img
                         :src="item.photo.url"
                         :alt="l.fieldPage.equipmentPhoto"
+                        style="aspect-ratio: 4 / 3"
                         class="hist__photo"
+                        role="button"
+                        tabindex="0"
                         @click="lightboxUrl = item.photo.url"
+                        @keydown.enter.prevent="lightboxUrl = item.photo.url"
+                        @keydown.space.prevent="lightboxUrl = item.photo.url"
                       />
                     </div>
                   </template>
@@ -257,8 +267,8 @@
             </n-spin>
 
             <!-- Lightbox -->
-            <div v-if="lightboxUrl" class="hist__lightbox" @click="lightboxUrl = null">
-              <img :src="lightboxUrl" class="hist__lightbox-img" />
+            <div v-if="lightboxUrl" class="hist__lightbox" role="button" tabindex="0" :aria-label="l.common.close" @click="lightboxUrl = null" @keydown.enter.prevent="lightboxUrl = null" @keydown.space.prevent="lightboxUrl = null" @keydown.esc="lightboxUrl = null">
+              <img :src="lightboxUrl" alt="" class="hist__lightbox-img" />
             </div>
           </n-tab-pane>
 
@@ -280,7 +290,7 @@
                 <n-checkbox v-model:checked="item.checked"/>
                 <n-input v-model:value="item.label" :placeholder="l.equipmentPage.checkItem"/>
                 <n-input v-model:value="item.note" :placeholder="l.fieldPage.note"/>
-                <button class="btn btn--xs btn--ghost btn--danger" @click="removeChecklistItem(index)">
+                <button class="btn btn--xs btn--ghost btn--danger" type="button" :aria-label="l.common.delete" @click="removeChecklistItem(index)">
                   <n-icon :component="RemoveCircleOutline" class="btn-icon"/>
                 </button>
               </div>
@@ -331,11 +341,12 @@
 
     <n-modal v-model:show="showQr" class="qr-modal" preset="card" :title="l.equipment.qrTitle">
       <div v-if="qrEquipment" class="qr-card">
-        <img :src="qrImageUrl" :alt="l.equipmentPage.qrAlt" class="qr-card__image"/>
+        <img :src="qrImageUrl" :alt="l.equipmentPage.qrAlt" class="qr-card__image" width="240" height="240"/>
         <div class="qr-card__body">
           <strong>{{ qrEquipment.name }}</strong>
           <span v-if="qrEquipment.serial_number">{{ l.fieldPage.serial }} {{ qrEquipment.serial_number }}</span>
-          <input :value="qrFieldUrl" class="qr-card__link" readonly/>
+          <label class="sr-only" for="qr-field-url">{{ l.equipmentPage.qrAlt }}</label>
+          <input id="qr-field-url" :value="qrFieldUrl" class="qr-card__link" readonly/>
         </div>
         <div class="qr-card__actions">
           <n-button secondary @click="copyQrLink">

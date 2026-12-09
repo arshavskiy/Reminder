@@ -43,3 +43,50 @@ Recent commits use short imperative summaries, sometimes with conventional prefi
 ## Security & Configuration Tips
 
 Keep secrets in local `.env` files and update `server/.env.example` when adding required variables. Do not commit database files from `server/data/`, production credentials, uploaded documents, or generated build artifacts.
+
+## Commands
+- dev: `npm run dev`
+- start: `npm run start`
+
+## Documents
+- [DEPLOYMENT](DEPLOYMENT.md)
+- [REMINDER FLOW](REMINDER_FLOW.md)
+- [SCHEDULER STATUS FLOW](SCHEDULER_STATUS_FLOW.md)
+- [ADMIN MAGIC LINKS](docs/ADMIN_MAGIC_LINKS.md)
+- [API](docs/API.md)
+- [API QUICK REFERENCE](docs/API_QUICK_REFERENCE.md)
+- [ARCHITECTURE](docs/ARCHITECTURE.md)
+- [CLIENTSIDE UI IMPROVEMENTS COMPLETED](docs/CLIENTSIDE_UI_IMPROVEMENTS_COMPLETED.md)
+- [CLIENTSIDE UXUI ANALYSIS](docs/CLIENTSIDE_UXUI_ANALYSIS.md)
+- [CLIENTSIDE UXUI TODO](docs/CLIENTSIDE_UXUI_TODO.md)
+- [CLIENT ENTRY POINT](docs/CLIENT_ENTRY_POINT.md)
+- [CONTRACT DOCUMENT REMINDER FLOW](docs/CONTRACT_DOCUMENT_REMINDER_FLOW.md)
+
+## External services
+- MongoDB (env MONGODB_DB, MONGODB_LOCAL_URI, MONGODB_PRODUCTION_DB)
+- AWS S3 (or S3-compatible) (env AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, BUCKET)
+- Resend (env RESEND_API_KEY, RESEND_INBOUND_API_KEY, RESEND_WEBHOOK_SECRET)
+- SMTP mail (env SMTP_HOST, SMTP_PASS, SMTP_PORT)
+- OpenAI (env OPENAI_LOCAL_API_KEY, OPENAI_MODEL)
+- Google OAuth / APIs (env GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET)
+- DigitalOcean Spaces (env DO_SPACES_BUCKET, DO_SPACES_CDN_URL, DO_SPACES_ENDPOINT)
+- Cloudflare R2 (env MIRROR_R2_ACCESS_KEY_ID, MIRROR_R2_BUCKET, MIRROR_R2_ENDPOINT)
+- Payment links (env PAYMENT_TIER_UPDATE_SECRET)
+- SQLite (local file)
+
+## Agent safety
+- [SEC-AGENT-PERM-BROAD] Do not allow a shell, interpreter, `curl`, `rm` or `git push` with any arguments. Allow the exact command.
+
+## More documents
+- [DEVELOPER GUIDE](docs/DEVELOPER_GUIDE.md)
+- [FEATURES](docs/FEATURES.md)
+- [FEATURE IDEAS](docs/FEATURE_IDEAS.md)
+- [GMAIL INVOICE IMPORT FLOW](docs/GMAIL_INVOICE_IMPORT_FLOW.md)
+- [GOOGLE CALENDAR SYNC](docs/GOOGLE_CALENDAR_SYNC.md)
+- [GOOGLE OAUTH AND GMAIL API](docs/GOOGLE_OAUTH_AND_GMAIL_API.md)
+- [GOOGLE OAUTH DEMO VIDEO](docs/GOOGLE_OAUTH_DEMO_VIDEO.md)
+- [GOOGLE SIGNIN SETUP](docs/GOOGLE_SIGNIN_SETUP.md)
+- [INSPECTION TEMPLATE FLOW](docs/INSPECTION_TEMPLATE_FLOW.md)
+- [MONGO BACKUP](docs/MONGO_BACKUP.md)
+- [MORNING PAYMENT LINK TEXTS](docs/MORNING_PAYMENT_LINK_TEXTS.md)
+- [OCR BENCHMARK REPORT](docs/OCR_BENCHMARK_REPORT.md)

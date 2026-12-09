@@ -6,11 +6,15 @@
         :class="{ 'drop-zone--over': dragOver }"
         class="drop-zone"
         @click="fileInput?.click()"
+        @keydown.enter.prevent="fileInput?.click()"
+        @keydown.space.prevent="fileInput?.click()"
         @dragleave="dragOver = false"
         @dragover.prevent="dragOver = true"
         @drop.prevent="onDrop"
+        role="button"
+        tabindex="0"
       >
-        <input ref="fileInput" accept=".xlsx,.xls" style="display:none" type="file" @change="onFileChange" />
+        <input ref="fileInput" accept=".xlsx,.xls" style="display:none" type="file" @change="onFileChange" aria-label="בחירת קובץ Excel" />
         <n-icon :component="DocumentOutline" :size="36" style="color: var(--text-muted)" />
         <p style="margin: 8px 0 4px; font-weight: 600;">{{ l.xlsxImportModal.dropMain }}</p>
         <p style="color: var(--text-muted); font-size: 13px;">{{ l.xlsxImportModal.dropHint }}</p>

@@ -1225,6 +1225,15 @@ function cellValue(r: any, key: string): string {
   return String(r[key] ?? "");
 }
 
+function escapePrintHtml(value: unknown): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function csvQuote(s: string): string {
   if (s.includes(",") || s.includes('"') || s.includes("\n")) {
     return `"${s.replace(/"/g, '""')}"`;
@@ -1349,9 +1358,9 @@ function doExport() {
     a.click();
     URL.revokeObjectURL(url);
   } else {
-    const thead = allCols.map((c) => `<th>${c.label}</th>`).join("");
+    const thead = allCols.map((c) => `<th>${escapePrintHtml(c.label)}</th>`).join("");
     const tbody = expanded.map(({main, eq}) =>
-        `<tr>${allCols.map((c) => `<td>${getCell(main, eq, c.key) || "—"}</td>`).join("")}</tr>`
+        `<tr>${allCols.map((c) => `<td>${escapePrintHtml(getCell(main, eq, c.key)) || "—"}</td>`).join("")}</tr>`
     ).join("");
     const html = `<!DOCTYPE html><html dir="rtl" lang="he"><head><meta charset="UTF-8">
       <style>body{font-family:Arial;padding:32px;direction:rtl}h1{font-size:20px}

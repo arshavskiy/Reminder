@@ -10,6 +10,7 @@
       <template #hero>
         <input
           ref="invoiceUploadInput"
+          :aria-label="l.invoices.tabLabel"
           class="sr-only"
           type="file"
           multiple
@@ -55,15 +56,15 @@
         </button>
         <n-tooltip placement="top">
           <template #trigger>
-            <button class="rbtn rbtn--ghost rbtn--icon" type="button" @click="showAlertsModal = true">
-              <n-icon :component="NotificationsSharp" :size="16" class="alerts-bell-icon" />
+            <button class="rbtn rbtn--ghost rbtn--icon" type="button" :aria-label="l.expensesMsg.spendingAlerts" @click="showAlertsModal = true">
+              <n-icon :component="NotificationsSharp" :size="16" class="alerts-bell-icon" aria-hidden="true" />
             </button>
           </template>
           {{ l.expensesMsg.spendingAlerts }}
         </n-tooltip>
         <n-dropdown :options="heroMoreOptions" trigger="click" placement="bottom-end" @select="handleHeroMoreSelect">
-          <button class="rbtn rbtn--ghost rbtn--icon" type="button">
-            <n-icon :component="EllipsisVerticalOutline" :size="18" class="btn-icon" />
+          <button class="rbtn rbtn--ghost rbtn--icon" type="button" :aria-label="l.common.actions">
+            <n-icon :component="EllipsisVerticalOutline" :size="18" class="btn-icon" aria-hidden="true" />
           </button>
         </n-dropdown>
       </template>
@@ -93,7 +94,7 @@
       <router-link :to="href('/discover-reminders')" class="rbtn rbtn--ghost rbtn--xs warranty-nudge__cta">
         {{ l.invoicesMsg.warrantyNudgeCta }}
       </router-link>
-      <button class="btn btn--ghost btn--xs icon-btn warranty-nudge__close" type="button" @click="dismissWarrantyNudge">
+      <button class="btn btn--ghost btn--xs icon-btn warranty-nudge__close" type="button" :aria-label="l.common.close" @click="dismissWarrantyNudge">
         <n-icon :component="CloseOutline" :size="14" />
       </button>
     </div>
@@ -319,8 +320,8 @@
           @click="openDocument(row)"
         >
           <div class="invoice-card__preview">
-            <img v-if="thumbnailSrc(row)" :src="thumbnailSrc(row)" :alt="row.file_name" loading="lazy" />
-            <img v-else-if="isImage(row)" :src="previewSrc(row)" :alt="row.file_name" loading="lazy" />
+            <img v-if="thumbnailSrc(row)" :src="thumbnailSrc(row)" :alt="row.file_name" style="aspect-ratio: 4 / 3" loading="lazy" />
+            <img v-else-if="isImage(row)" :src="previewSrc(row)" :alt="row.file_name" style="aspect-ratio: 4 / 3" loading="lazy" />
             <iframe v-else-if="isPdf(row)" :src="previewSrc(row)" :title="row.file_name" loading="lazy" />
             <div v-else class="invoice-card__fallback">
               <n-icon :component="row.inline_no_file ? MailOutline : DocumentTextOutline" :size="42" />

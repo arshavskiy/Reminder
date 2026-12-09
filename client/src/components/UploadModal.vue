@@ -21,11 +21,16 @@
           :class="{ 'drop-zone--over': dragOver, 'drop-zone--has-files': files.length > 0 }"
           class="drop-zone"
           @click="fileInput?.click()"
+          @keydown.enter.prevent="fileInput?.click()"
+          @keydown.space.prevent="fileInput?.click()"
           @dragover.prevent="dragOver = true"
           @dragleave.prevent="dragOver = false"
           @drop.prevent="onDrop"
+          role="button"
+          tabindex="0"
         >
           <input
+            aria-label="בחירת קבצים להעלאה"
             ref="fileInput"
             accept=".pdf,.docx,.xlsx,.txt,.md,.png,.jpg,.jpeg,.tif,.tiff"
             class="hidden"
@@ -34,6 +39,7 @@
             @change="onFileInputChange"
           />
           <input
+            aria-label="צילום מסמך"
             ref="cameraInput"
             accept="image/*"
             capture="environment"
